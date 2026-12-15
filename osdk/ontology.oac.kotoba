@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-bfa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bfamarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-bfa")
+  (:iri-base "https://itonami.cloud/ns/bfa-market-entry-compliance#")
+
+  (class :bfa-market-entry-compliance/MarketEntryApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:bfa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bfa-market-entry-compliance/entityId)
+    (:required [:bfa-market-entry-compliance/entityId :bfa-market-entry-compliance/applicantName :bfa-market-entry-compliance/submissionTimestamp :bfa-market-entry-compliance/status :bfa-market-entry-compliance/reviewScore])
+    (:invariant "Every market-entry application must be governed by an active GovernorDirective before processing begins.")
+    (:meaning "governor"))
+
+  (class :bfa-market-entry-compliance/RccmRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:bfa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bfa-market-entry-compliance/entityId)
+    (:required [:bfa-market-entry-compliance/entityId :bfa-market-entry-compliance/registrationNumber :bfa-market-entry-compliance/registeredAt :bfa-market-entry-compliance/isActive :bfa-market-entry-compliance/capitalAmount])
+    (:invariant "A MarketEntryApplication cannot proceed to review unless its linked RccmRegistration is active and verified.")
+    (:meaning "registry"))
+
+  (class :bfa-market-entry-compliance/ArcopProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:bfa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bfa-market-entry-compliance/entityId)
+    (:required [:bfa-market-entry-compliance/entityId :bfa-market-entry-compliance/tenderReference :bfa-market-entry-compliance/publishedAt :bfa-market-entry-compliance/estimatedValue :bfa-market-entry-compliance/isAwarded])
+    (:invariant "Every CultureCatalogEntry must cite a sourceUrl that was actually fetched and read on retrievedAt; no fabricated entries are permitted.")
+    (:meaning "facts"))
+
+  (class :bfa-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:bfa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bfa-market-entry-compliance/entityId)
+    (:required [:bfa-market-entry-compliance/entityId :bfa-market-entry-compliance/category :bfa-market-entry-compliance/sourceUrl :bfa-market-entry-compliance/retrievedAt :bfa-market-entry-compliance/summaryText])
+    (:invariant "Compliance state transitions must be recorded with timestamps; violationCount can only increase monotonically within a verification cycle.")
+    (:meaning "audit-ledger"))
+
+  (class :bfa-market-entry-compliance/StatuteCompliance
+    (:extends [:kotoba/Resource])
+    (:implements [:bfa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bfa-market-entry-compliance/entityId)
+    (:required [:bfa-market-entry-compliance/entityId :bfa-market-entry-compliance/ifuNumber :bfa-market-entry-compliance/lastVerifiedAt :bfa-market-entry-compliance/isCompliant :bfa-market-entry-compliance/violationCount])
+    (:invariant "An ArcopProcurement record transitions through publish → evaluate → award phases; isAwarded can only be set to true after evaluation complet")
+    (:meaning "phase"))
+
+  (class :bfa-market-entry-compliance/GovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:bfa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bfa-market-entry-compliance/entityId)
+    (:required [:bfa-market-entry-compliance/entityId :bfa-market-entry-compliance/directiveType :bfa-market-entry-compliance/issuedAt :bfa-market-entry-compliance/isActive :bfa-market-entry-compliance/priorityLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance directive issued by the market-entry compliance governor to control actor behavior."))
+
+  (relation :bfa-market-entry-compliance/applicationHasRegistration
+    (:from :bfa-market-entry-compliance/MarketEntryApplication)
+    (:to :bfa-market-entry-compliance/RccmRegistration)
+    (:foreign-key :bfa-market-entry-compliance/entityId))
+
+  (relation :bfa-market-entry-compliance/registrationParticipatesInProcurement
+    (:from :bfa-market-entry-compliance/RccmRegistration)
+    (:to :bfa-market-entry-compliance/ArcopProcurement)
+    (:foreign-key :bfa-market-entry-compliance/entityId))
+
+  (relation :bfa-market-entry-compliance/registrationHasCompliance
+    (:from :bfa-market-entry-compliance/RccmRegistration)
+    (:to :bfa-market-entry-compliance/StatuteCompliance)
+    (:foreign-key :bfa-market-entry-compliance/entityId))
+
+  (relation :bfa-market-entry-compliance/catalogEntryInfluencesProcurement
+    (:from :bfa-market-entry-compliance/CultureCatalogEntry)
+    (:to :bfa-market-entry-compliance/ArcopProcurement)
+    (:foreign-key :bfa-market-entry-compliance/entityId))
+
+  (relation :bfa-market-entry-compliance/governorDirectiveGovernsApplication
+    (:from :bfa-market-entry-compliance/GovernorDirective)
+    (:to :bfa-market-entry-compliance/MarketEntryApplication)
+    (:foreign-key :bfa-market-entry-compliance/entityId))
+
+  (action :bfa-market-entry-compliance/submit-market-entry-application
+    (:target :bfa-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry application record and initiates the compliance review workflow."))
+
+  (action :bfa-market-entry-compliance/verify-rccm-registration
+    (:target :bfa-market-entry-compliance/RccmRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates an RCCM registration against the commercial registry and updates its active status."))
+
+  (action :bfa-market-entry-compliance/publish-arcop-tender
+    (:target :bfa-market-entry-compliance/ArcopProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new procurement tender record on the ARCOP e-procurement platform."))
+
+  (action :bfa-market-entry-compliance/ingest-culture-catalog-entry
+    (:target :bfa-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new sourced entry to the national culture catalog with mandatory source URL and retrieval timestamp."))
+
+  (action :bfa-market-entry-compliance/escalate-compliance-violation
+    (:target :bfa-market-entry-compliance/StatuteCompliance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new violation and triggers governor directive review for the associated entity."))
+
+)
