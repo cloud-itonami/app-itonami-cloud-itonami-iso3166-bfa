@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
-import type { ArcopProcurement } from './ArcopProcurement.js';
-import type { StatuteCompliance } from './StatuteCompliance.js';
+import type { Iso3166BfaSchemeEntry } from './Iso3166BfaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RccmRegistration {
+export namespace Iso3166BfaReceipt {
   export type PropertyKeys =
-    | 'capitalAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'registeredAt'
-    | 'registrationNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicationRecord: $SingleLinkAccessor<MarketEntryApplication>;
-    readonly complianceRecords: StatuteCompliance.ObjectSet;
-    readonly procurementRecords: ArcopProcurement.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166BfaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapitalAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capitalAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace RccmRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,21 +70,39 @@ export namespace RccmRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'ReceiptId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,38 +115,44 @@ export namespace RccmRegistration {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RccmRegistration, RccmRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BfaReceipt, Iso3166BfaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RccmRegistration.Props = keyof RccmRegistration.Props,
-  > = $Osdk.Instance<RccmRegistration, OPTIONS, K>;
+    K extends keyof Iso3166BfaReceipt.Props = keyof Iso3166BfaReceipt.Props,
+  > = $Osdk.Instance<Iso3166BfaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RccmRegistration.Props = keyof RccmRegistration.Props,
+    K extends keyof Iso3166BfaReceipt.Props = keyof Iso3166BfaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RccmRegistration extends $ObjectTypeDefinition {
+export interface Iso3166BfaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RccmRegistration';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166BfaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RccmRegistration.ObjectSet;
-    props: RccmRegistration.Props;
-    linksType: RccmRegistration.Links;
-    strictProps: RccmRegistration.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RccmRegistration';
-    description: 'A commercial and company registry (Registre du Commerce et du Crédit Mobilier) registration record for Burkina Faso.';
-    displayName: 'RCCM Registration';
+    objectSet: Iso3166BfaReceipt.ObjectSet;
+    props: Iso3166BfaReceipt.Props;
+    linksType: Iso3166BfaReceipt.Links;
+    strictProps: Iso3166BfaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166BfaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-BFA.';
+    displayName: 'ISO3166-BFA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,26 +160,24 @@ export interface RccmRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicationRecord: $ObjectMetadata.Link<MarketEntryApplication, false>;
-      complianceRecords: $ObjectMetadata.Link<StatuteCompliance, true>;
-      procurementRecords: $ObjectMetadata.Link<ArcopProcurement, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166BfaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapitalAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      capitalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,12 +193,6 @@ export interface RccmRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,21 +205,39 @@ export interface RccmRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'ReceiptId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,22 +250,28 @@ export interface RccmRegistration extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RccmRegistration';
+    rid: 'ri.Iso3166BfaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RccmRegistration = {
+export const Iso3166BfaReceipt = {
   type: 'object',
-  apiName: 'RccmRegistration',
+  apiName: 'Iso3166BfaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RccmRegistration',
+    rid: 'ri.Iso3166BfaReceipt',
   },
-} satisfies RccmRegistration & { internalDoNotUseMetadata: { rid: string } } as RccmRegistration;
+} satisfies Iso3166BfaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166BfaReceipt;

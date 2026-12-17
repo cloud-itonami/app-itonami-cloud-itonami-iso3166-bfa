@@ -1,22 +1,16 @@
-export {
-  escalateComplianceViolation,
-  ingestCultureCatalogEntry,
-  publishArcopTender,
-  submitMarketEntryApplication,
-  verifyRccmRegistration,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ArcopProcurement,
-  CultureCatalogEntry,
-  GovernorDirective,
-  MarketEntryApplication,
-  RccmRegistration,
-  StatuteCompliance,
+  RepositoryAnchor,
+  Iso3166BfaConceptNode,
+  Iso3166BfaCrosswalkEdge,
+  Iso3166BfaReceipt,
+  Iso3166BfaSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
