@@ -1,6 +1,6 @@
-export { ArcopProcurement } from './objects/ArcopProcurement.js';
-export { CultureCatalogEntry } from './objects/CultureCatalogEntry.js';
-export { GovernorDirective } from './objects/GovernorDirective.js';
-export { MarketEntryApplication } from './objects/MarketEntryApplication.js';
-export { RccmRegistration } from './objects/RccmRegistration.js';
-export { StatuteCompliance } from './objects/StatuteCompliance.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166BfaConceptNode } from './objects/Iso3166BfaConceptNode.js';
+export { Iso3166BfaCrosswalkEdge } from './objects/Iso3166BfaCrosswalkEdge.js';
+export { Iso3166BfaReceipt } from './objects/Iso3166BfaReceipt.js';
+export { Iso3166BfaSchemeEntry } from './objects/Iso3166BfaSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
